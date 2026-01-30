@@ -1,0 +1,176 @@
+Microsoft Windows [Version 10.0.26200.7623]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ianch>ssh radxa@192.168.0.110
+radxa@192.168.0.110's password:
+Linux rock-5b 6.1.84-8-rk2410 #8 SMP Thu Oct 16 07:07:35 UTC 2025 aarch64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Fri Jan 30 11:12:02 2026 from 192.168.0.100
+radxa@rock-5b:~$ ls
+ AI_Playground                                          iforest_model.joblib
+ core                                                   llama.cpp
+ deepseek                                               mraa
+ deepseek_model                                         Music
+ DeepSeek-R1-Distill-Qwen-1.5B-Q5_K_M.gguf              Olama
+ Desktop                                                open-webui
+ Documents                                              overlays
+ Downloads                                              Pictures
+ frp_0.61.2_linux_amd64                                 Public
+ frp_0.61.2_linux_amd64.tar.gz                          run_iforest.py
+ frp_0.61.2_linux_arm64                                 startparameter.txt
+ frp_0.61.2_linux_arm64.tar.gz                          t:Container
+ Galaxy_Linux-arm64_Gige-U3_2.4.2507.8231               Templates
+ Galaxy_Linux_Python_2.4.2503.9202                      train_iforest.py
+ Galaxy_Linux-x86_Gige-U3_32bits-64bits_2.4.2507.9231   training_data.csv
+ generate_iforest_data.py                              'udo docker run -d \'
+ generate_training_dataset.py                           venvs
+ gxipy                                                  vibration_data.csv
+ iforest_env                                            Videos
+radxa@rock-5b:~$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       3.6Gi       1.5Gi       582Mi       3.4Gi       4.1Gi
+Swap:          3.9Gi        21Mi       3.9Gi
+radxa@rock-5b:~$ sudo apt update && sudo apt upgrade -y
+[sudo] password for radxa:
+Hit:1 https://download.docker.com/linux/debian bookworm InRelease
+Get:2 http://download.zerotier.com/debian/bookworm bookworm InRelease [36.9 kB]
+Get:3 https://deb.debian.org/debian bookworm-backports InRelease [59.4 kB]
+Hit:4 https://download.vscodium.com/debs vscodium InRelease
+Hit:5 https://deb.debian.org/debian-security bookworm-security InRelease
+Get:6 https://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Hit:7 https://deb.debian.org/debian bookworm InRelease
+Hit:8 http://deb.anydesk.com all InRelease
+Get:9 https://radxa-repo.github.io/bookworm bookworm InRelease [14.8 kB]
+Hit:10 https://radxa-repo.github.io/rk3588-bookworm rk3588-bookworm InRelease
+Err:9 https://radxa-repo.github.io/bookworm bookworm InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 67A474DD40402951 NO_PUBKEY 5D93177D0752732A
+Err:10 https://radxa-repo.github.io/rk3588-bookworm rk3588-bookworm InRelease
+  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 67A474DD40402951 NO_PUBKEY 5D93177D0752732A
+Fetched 152 kB in 3s (50.0 kB/s)
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+95 packages can be upgraded. Run 'apt list --upgradable' to see them.
+W: http://deb.anydesk.com/dists/all/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+W: An error occurred during the signature verification. The repository is not updated and the previous index files willbe used. GPG error: https://radxa-repo.github.io/bookworm bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 67A474DD40402951 NO_PUBKEY 5D93177D0752732A
+W: An error occurred during the signature verification. The repository is not updated and the previous index files willbe used. GPG error: https://radxa-repo.github.io/rk3588-bookworm rk3588-bookworm InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 67A474DD40402951 NO_PUBKEY 5D93177D0752732A
+W: Failed to fetch https://radxa-repo.github.io/bookworm/dists/bookworm/InRelease  The following signatures couldn't beverified because the public key is not available: NO_PUBKEY 67A474DD40402951 NO_PUBKEY 5D93177D0752732A
+W: Failed to fetch https://radxa-repo.github.io/rk3588-bookworm/dists/rk3588-bookworm/InRelease  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 67A474DD40402951 NO_PUBKEY 5D93177D0752732A
+W: Some index files failed to download. They have been ignored, or old ones used instead.
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Calculating upgrade... Done
+The following packages were automatically installed and are no longer required:
+  liba52-0.7.4 libdaxctl1 libdbus-glib-1-2 libdca0 libgail-common libgail18 libgtk2.0-0 libgtk2.0-bin libgtk2.0-common
+  libgtkglext1 libmodule-scandeps-perl libndctl6 libpmem1 linux-headers-6.1.43-15-rk2312 linux-image-6.1.43-15-rk2312
+  r8125-dkms radxa-system-config-r8125-dkms
+Use 'sudo apt autoremove' to remove them.
+The following packages will be upgraded:
+  anydesk base-files bash codium containerd.io cups-filters cups-filters-core-drivers dirmngr distro-info-data
+  docker-buildx-plugin docker-ce docker-ce-cli docker-ce-rootless-extras docker-compose-plugin firefox-esr
+  gir1.2-gdkpixbuf-2.0 gir1.2-javascriptcoregtk-4.1 gir1.2-webkit2-4.1 git git-man gnupg gnupg-l10n gnupg-utils gpg
+  gpg-agent gpg-wks-client gpg-wks-server gpgconf gpgsm gpgv imagemagick-6-common inetutils-telnet libavcodec-dev
+  libavcodec59 libavfilter8 libavformat-dev libavformat59 libavutil-dev libavutil57 libcap2 libcap2-bin
+  libcupsfilters1 libfontembed1 libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-bin libgdk-pixbuf2.0-common libglib2.0-0
+  libglib2.0-bin libglib2.0-data libjavascriptcoregtk-4.1-0 libldb2 libmagickcore-6.q16-6 libmagickcore-6.q16-6-extra
+  libmagickwand-6.q16-6 libpam-cap libpam-modules libpam-modules-bin libpam-runtime libpam0g libpng-dev libpng16-16
+  libpostproc56 libpq5 libsmbclient libsodium23 libssh-4 libssh-gcrypt-4 libssl-dev libssl3 libswresample-dev
+  libswresample4 libswscale-dev libswscale6 libtbb-dev libtbb12 libtbbbind-2-5 libtbbmalloc2 libvtk9.1 libwbclient0
+  libwebkit2gtk-4.1-0 libxml2 libxml2-utils login openssl passwd python3-ldb python3-samba qemu-utils samba
+  samba-common samba-common-bin samba-libs sudo telnet zerotier-one
+The following packages will be DOWNGRADED:
+  gstreamer1.0-plugins-good
+95 upgraded, 0 newly installed, 1 downgraded, 0 to remove and 0 not upgraded.
+E: Packages were downgraded and -y was used without --allow-downgrades.
+radxa@rock-5b:~$ sudo apt install -y python3 python3-pip python3-venv build-essential
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+python3 is already the newest version (3.11.2-1+b1).
+python3-pip is already the newest version (23.0.1+dfsg-1).
+python3-venv is already the newest version (3.11.2-1+b1).
+build-essential is already the newest version (12.9).
+The following packages were automatically installed and are no longer required:
+  liba52-0.7.4 libdaxctl1 libdbus-glib-1-2 libdca0 libgail-common libgail18 libgtk2.0-0 libgtk2.0-bin libgtk2.0-common
+  libgtkglext1 libmodule-scandeps-perl libndctl6 libpmem1 linux-headers-6.1.43-15-rk2312 linux-image-6.1.43-15-rk2312
+  r8125-dkms radxa-system-config-r8125-dkms
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 95 not upgraded.
+radxa@rock-5b:~$ python3 --version
+Python 3.11.2
+radxa@rock-5b:~$ python3 -m venv iforest_env
+source iforest_env/bin/activate
+pip install --upgrade pip
+Requirement already satisfied: pip in ./iforest_env/lib/python3.11/site-packages (25.3)
+(iforest_env) radxa@rock-5b:~$ pip install numpy scipy scikit-learn joblib pandas
+Requirement already satisfied: numpy in ./iforest_env/lib/python3.11/site-packages (2.4.1)
+Requirement already satisfied: scipy in ./iforest_env/lib/python3.11/site-packages (1.17.0)
+Requirement already satisfied: scikit-learn in ./iforest_env/lib/python3.11/site-packages (1.8.0)
+Requirement already satisfied: joblib in ./iforest_env/lib/python3.11/site-packages (1.5.3)
+Requirement already satisfied: pandas in ./iforest_env/lib/python3.11/site-packages (3.0.0)
+Requirement already satisfied: threadpoolctl>=3.2.0 in ./iforest_env/lib/python3.11/site-packages (from scikit-learn) (3.6.0)
+Requirement already satisfied: python-dateutil>=2.8.2 in ./iforest_env/lib/python3.11/site-packages (from pandas) (2.9.0.post0)
+Requirement already satisfied: six>=1.5 in ./iforest_env/lib/python3.11/site-packages (from python-dateutil>=2.8.2->pandas) (1.17.0)
+(iforest_env) radxa@rock-5b:~$ nano generate_iforest_data.py
+(iforest_env) radxa@rock-5b:~$ python generate_training_dataset.py
+Dataset generated: (5000, 29)
+(iforest_env) radxa@rock-5b:~$ nano train_iforest.py
+(iforest_env) radxa@rock-5b:~$ source iforest_env/bin/activate
+(iforest_env) radxa@rock-5b:~$ which python
+/home/radxa/iforest_env/bin/python
+(iforest_env) radxa@rock-5b:~$ python train_iforest.py
+Loading data...
+Training Isolation Forest...
+Training complete. Model saved.
+(iforest_env) radxa@rock-5b:~$ ls -lh iforest_model.joblib
+-rw-r--r-- 1 radxa radxa 1.4M Jan 30 17:46 iforest_model.joblib
+(iforest_env) radxa@rock-5b:~$ python - << 'EOF'
+import joblib, pandas as pd
+
+model = joblib.load("iforest_model.joblib")
+df = pd.read_csv("training_data.csv")
+
+print(model.predict(df.head(5)))
+EOF
+[1 1 1 1 1]
+(iforest_env) radxa@rock-5b:~$ nano run_iforest.py
+(iforest_env) radxa@rock-5b:~$ source iforest_env/bin/activate
+(iforest_env) radxa@rock-5b:~$ python run_iforest.py
+Loading model...
+Model loaded.
+OK | score=0.0387
+OK | score=0.0523
+OK | score=0.0256
+OK | score=0.0428
+OK | score=0.0619
+OK | score=0.0727
+OK | score=0.0492
+OK | score=0.0247
+🚨 ANOMALY detected | score=-0.0047
+OK | score=0.0260
+OK | score=0.0360
+OK | score=0.0443
+OK | score=0.0420
+OK | score=0.0477
+OK | score=0.0223
+OK | score=0.0161
+OK | score=0.0569
+🚨 ANOMALY detected | score=-0.0042
+OK | score=0.0103
+🚨 ANOMALY detected | score=-0.0082
+OK | score=0.0049
+OK | score=0.0418
+OK | score=0.0131
+^CTraceback (most recent call last):
+  File "/home/radxa/run_iforest.py", line 41, in <module>
+    time.sleep(1)
+KeyboardInterrupt
+
+(iforest_env) radxa@rock-5b:~$
